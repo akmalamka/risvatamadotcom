@@ -21,3 +21,19 @@
   font-display: swap;
   src: url('/fonts/Satoshi-Bold.woff2') format('woff2');
 }
+
+@font-face {
+  font-family: Satoshi;
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/Satoshi-Italic.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: Satoshi;
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/Satoshi-BoldItalic.woff2') format('woff2');
+}

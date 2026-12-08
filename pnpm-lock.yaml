@@ -194,6 +194,9 @@ importers:
       '@nuxtjs/seo':
         specifier: 6.1.0
         version: 6.1.0(738f1945b4ecec0d9a3e6786ba8d8182)
+      '@portabletext/vue':
+        specifier: ^2.0.1
+        version: 2.0.1(vue@3.5.46(typescript@6.0.3))
       '@unocss/nuxt':
         specifier: 66.13.0
         version: 66.13.0(@nuxt/schema@4.7.0)(cac@7.1.1)(confbox@0.3.2)(dotenv@17.4.2)(esbuild@0.28.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@0.30.21)(mlly@1.8.2)(oxc-parser@0.155.0)(rolldown@1.2.19)(rollup@4.68.8)(srvx@1.0.8)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.68.8)(vite@8.4.0(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.113.0(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.33)))(vite@8.4.0(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))(webpack@5.113.0(cssnano@9.9.0(postcss@8.5.33))(esbuild@0.28.2)(lightningcss@1.33.0)(postcss@8.5.33))
@@ -213,6 +216,9 @@ importers:
         specifier: 3.5.46
         version: 3.5.46(typescript@6.0.3)
     devDependencies:
+      '@portabletext/types':
+        specifier: ^4.0.3
+        version: 4.0.3
       '@unocss/preset-wind3':
         specifier: 66.13.0
         version: 66.13.0
@@ -3037,6 +3043,12 @@ packages:
 
   '@portabletext/vue@1.0.14':
     resolution: {integrity: sha512-piVkECB5RpiLa4+i4aYrtYXp/N9y0V20JYoulOKXQ/ptc35Ql7GkhFzw1vmn7IexhNvHjX1NMzrKUg1mPInynA==}
+    peerDependencies:
+      vue: ^3.3.4
+
+  '@portabletext/vue@2.0.1':
+    resolution: {integrity: sha512-czaicWfu3U4bSc4tzZTXBGzZa2NQbpcV6gl8zMG3IKep+HcVEmAdHuf+h3iSzF+Lp4Ugf73RGBqE7pa8kZChww==}
+    engines: {node: '>=22.12'}
     peerDependencies:
       vue: ^3.3.4
 
@@ -12188,6 +12200,12 @@ snapshots:
     dependencies:
       '@portabletext/toolkit': 2.0.18
       '@portabletext/types': 2.0.15
+      vue: 3.5.46(typescript@6.0.3)
+
+  '@portabletext/vue@2.0.1(vue@3.5.46(typescript@6.0.3))':
+    dependencies:
+      '@portabletext/toolkit': 6.1.1
+      '@portabletext/types': 4.0.3
       vue: 3.5.46(typescript@6.0.3)
 
   '@quansync/fs@1.1.0':

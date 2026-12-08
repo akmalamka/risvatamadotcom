@@ -9,4 +9,8 @@ export const componentMembers = [
     name: 'imageMarquee',
     type: 'imageMarquee',
   }),
+  defineArrayMember({
+    name: 'imageText',
+    type: 'imageText',
+  }),
 ]

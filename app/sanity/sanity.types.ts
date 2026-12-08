@@ -1,7 +1,16 @@
+import type { PortableTextBlock } from '@portabletext/types'
+
 export type LocaleString = {
   en?: string
   id?: string
 }
+
+export type LocaleBlockContent = {
+  en?: PortableTextBlock[]
+  id?: PortableTextBlock[]
+}
+
+export type { PortableTextBlock }
 
 export type FooterImage = {
   _key: string
@@ -49,7 +58,22 @@ export type ImageMarqueeBlock = {
   images?: MarqueeImage[] | null
 }
 
-export type PageComponent = HeroTitleBlock | ImageMarqueeBlock
+export type ImageTextImage = {
+  alt?: string
+  url?: string
+  width?: number
+  height?: number
+}
+
+export type ImageTextBlock = {
+  _key: string
+  _type: 'imageText'
+  image?: ImageTextImage
+  title?: LocaleString
+  body?: LocaleBlockContent
+}
+
+export type PageComponent = HeroTitleBlock | ImageMarqueeBlock | ImageTextBlock
 
 export type PageQueryResult = {
   title?: string

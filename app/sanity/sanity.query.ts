@@ -23,6 +23,20 @@ export const pageQuery = groq`
           "height": asset->metadata.dimensions.height
         }
       },
+      _type == 'imageText' => {
+        ...,
+        title,
+        body {
+          en[],
+          id[],
+        },
+        image {
+          alt,
+          "url": asset->url,
+          "width": asset->metadata.dimensions.width,
+          "height": asset->metadata.dimensions.height
+        }
+      },
     },
   }
 `
