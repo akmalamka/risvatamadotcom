@@ -3,11 +3,9 @@ import type { BlockComponentsKeys } from '~/block/block.components'
 import { cmsBlockComponents } from '~/composables/use-cms-page'
 import type { PageQueryResult } from '~/sanity/sanity.types'
 
-const props = defineProps<{
+defineProps<{
   page: PageQueryResult | null | undefined
 }>()
-
-const blocks = computed(() => props.page?.components ?? [])
 </script>
 
 <template>
@@ -29,7 +27,7 @@ const blocks = computed(() => props.page?.components ?? [])
   <template v-else>
     <component
       :is="cmsBlockComponents[component._type as BlockComponentsKeys]"
-      v-for="component in blocks"
+      v-for="component in (page.components ?? [])"
       :key="component._key"
       :data="component as any"
     />

@@ -5,8 +5,8 @@ import { animate } from 'motion'
 
 import type { ImageMarqueeBlock, MarqueeImage } from '~/sanity/sanity.types'
 
-const MARQUEE_DURATION_SECONDS = 10
-const GROUP_COPIES = 2
+const MARQUEE_DURATION_SECONDS = 40
+const GROUP_COPIES = [1, 2] as const
 const MD_BREAKPOINT = '(min-width: 768px)'
 const ROW_HEIGHT_MOBILE = 120
 const ROW_HEIGHT_DESKTOP = 200
@@ -15,6 +15,10 @@ type ValidMarqueeImage = MarqueeImage & {
   url: string
   width: number
   height: number
+}
+
+type SequenceImage = ValidMarqueeImage & {
+  loopKey: string
 }
 
 const props = defineProps<{
@@ -52,10 +56,10 @@ const images = computed(() =>
 
 const showMarquee = computed(() => images.value.length >= 2)
 
-const sequence = computed(() => {
+const sequence = computed((): SequenceImage[] => {
   const list = images.value
   const repeats = sequenceRepeats.value
-  const items: Array<ValidMarqueeImage & { loopKey: string }> = []
+  const items: SequenceImage[] = []
 
   for (let repeat = 0; repeat < repeats; repeat++) {
     for (const image of list) {

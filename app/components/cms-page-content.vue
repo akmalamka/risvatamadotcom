@@ -12,7 +12,7 @@ defineProps<{
   <div>
     <component
       :is="cmsBlockComponents[component._type as BlockComponentsKeys]"
-      v-for="component in page.components"
+      v-for="component in page.components ?? []"
       :key="component._key"
       :data="component as any"
     />
