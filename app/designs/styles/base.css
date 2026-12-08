@@ -5,7 +5,6 @@
   --footer-pad-block: 2.5rem;
   --layout-margin: 64px;
   --layout-padding: 16px;
-  --layout-main-min-height: 2000px;
 }
 
 @media (min-width: 768px) {

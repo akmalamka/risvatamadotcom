@@ -7,7 +7,7 @@ const { data } = await useSanityLayoutFetcher()
 <template>
   <div class="min-h-100dvh bg-primary-dark font-sans text-white">
     <SiteNavbar />
-    <main class="layout-block min-h-[var(--layout-main-min-height)] overflow-visible">
+    <main class="layout-block overflow-visible">
       <slot />
     </main>
     <SiteFooter
