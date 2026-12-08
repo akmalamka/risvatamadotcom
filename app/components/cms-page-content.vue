@@ -14,7 +14,7 @@ defineProps<{
       :is="cmsBlockComponents[component._type as BlockComponentsKeys]"
       v-for="component in page.components"
       :key="component._key"
-      :data="component"
+      :data="component as any"
     />
   </div>
 </template>

@@ -41,7 +41,15 @@ export type HeroTitleBlock = {
   subtitle?: LocaleString
 }
 
-export type PageComponent = HeroTitleBlock
+export type MarqueeImage = FooterImage
+
+export type ImageMarqueeBlock = {
+  _key: string
+  _type: 'imageMarquee'
+  images?: MarqueeImage[] | null
+}
+
+export type PageComponent = HeroTitleBlock | ImageMarqueeBlock
 
 export type PageQueryResult = {
   title?: string

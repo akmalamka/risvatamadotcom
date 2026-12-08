@@ -31,7 +31,7 @@ const blocks = computed(() => props.page?.components ?? [])
       :is="cmsBlockComponents[component._type as BlockComponentsKeys]"
       v-for="component in blocks"
       :key="component._key"
-      :data="component"
+      :data="component as any"
     />
   </template>
 </template>

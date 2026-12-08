@@ -13,6 +13,16 @@ export const pageQuery = groq`
       _type == 'heroTitle' => {
         ...,
       },
+      _type == 'imageMarquee' => {
+        ...,
+        images[]{
+          _key,
+          alt,
+          "url": asset->url,
+          "width": asset->metadata.dimensions.width,
+          "height": asset->metadata.dimensions.height
+        }
+      },
     },
   }
 `
