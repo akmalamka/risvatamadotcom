@@ -1,11 +1,10 @@
 <script setup lang="ts">
 import { PortableText, type PortableTextVueComponents } from '@portabletext/vue'
-import type { PortableTextBlock } from '@portabletext/types'
 import { h, useAttrs, type VNode } from 'vue'
 
 const props = withDefaults(
   defineProps<{
-    value?: PortableTextBlock[] | null
+    blocks?: any
     paragraphClass?: string
   }>(),
   {
@@ -32,7 +31,7 @@ function blockHasContent(content: VNode[] | undefined): boolean {
   })
 }
 
-const components: Partial<PortableTextVueComponents> = {
+const portableTextComponents: Partial<PortableTextVueComponents> = {
   block: {
     normal: (_, { slots }) => {
       const content = slots.default?.()
@@ -57,8 +56,8 @@ const components: Partial<PortableTextVueComponents> = {
 
 <template>
   <PortableText
-    v-if="value?.length"
-    :value="value"
-    :components="components"
+    v-if="blocks?.length"
+    :value="blocks as any"
+    :components="portableTextComponents as any"
   />
 </template>

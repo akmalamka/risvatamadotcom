@@ -53,7 +53,7 @@ const headingId = computed(() => `image-text-heading-${props.data._key}`)
       >
         {{ title }}
       </h2>
-      <SanityPortableText :value="body" />
+      <SanityPortableText :blocks="body as any" />
     </div>
   </BlockSectionShell>
 </template>
